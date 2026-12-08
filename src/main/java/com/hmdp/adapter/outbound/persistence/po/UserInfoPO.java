@@ -1,0 +1,26 @@
+package com.hmdp.adapter.outbound.persistence.po;
+
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Data
+@TableName("tb_user_info")
+public class UserInfoPO {
+    @TableId(value = "user_id", type = IdType.AUTO)
+    private Long userId;
+    private String city;
+    private String introduce;
+    private Integer fans;
+    private Integer followee;
+    private Boolean gender;
+    private LocalDate birthday;
+    private Integer credits;
+    private Boolean level;
+    private LocalDateTime createTime;
+    private LocalDateTime updateTime;
+}

@@ -1,43 +1,31 @@
 package com.hmdp;
 
-import com.hmdp.entity.Shop;
-import com.hmdp.service.IShopService;
-import com.hmdp.utils.CacheClient;
-import com.hmdp.utils.RedisConstants;
+import com.hmdp.core.port.CachePort;
+import com.hmdp.core.shop.Shop;
+import com.hmdp.core.shop.ShopRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.redis.core.StringRedisTemplate;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+/** 集成测试：需要 MySQL / Redis 环境 */
 @SpringBootTest
 public class ShopCacheTest {
 
     @Autowired
-    private IShopService shopService;
+    private ShopRepository shopRepository;
 
     @Autowired
-    private StringRedisTemplate stringRedisTemplate;
-
-    @Autowired
-    private CacheClient cacheClient;
+    private CachePort cachePort;
 
     @Test
     public void testCacheAllShops() {
-        // 1. 从数据库中查询所有店铺信息
-        List<Shop> shopList = shopService.list();
-
-        // 2. 遍历店铺列表，将每个店铺的信息写入Redis
-        for (Shop shop : shopList) {
-            // 生成Redis键
-            String key = RedisConstants.CACHE_SHOP_KEY + shop.getId();
-
-            // 将店铺信息写入Redis，并设置逻辑过期时间
-            cacheClient.setWithLogicalExpire(key, shop, RedisConstants.CACHE_SHOP_TTL, TimeUnit.HOURS);
+        List<Shop> shops = shopRepository.findAll();
+        for (Shop shop : shops) {
+            cachePort.setWithLogicalExpire("cache:shop:" + shop.getId(), shop, 30, TimeUnit.MINUTES);
         }
-
         System.out.println("All shop information has been cached to Redis.");
     }
 }

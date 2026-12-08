@@ -32,7 +32,8 @@
     jackson:
       default-property-inclusion: non_null # JSON处理时忽略非空字段
   mybatis-plus:
-    type-aliases-package: com.hmdp.entity # 别名扫描包
+    # 六边形架构：PO 集中在 adapter.outbound.persistence.po
+    type-aliases-package: com.hmdp.adapter.outbound.persistence.po
   logging:
     level:
       com.hmdp: debug
