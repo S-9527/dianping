@@ -11,6 +11,7 @@
 |---|---|---|---|
 | `master` | 按技术层分包 | 原始代码，作为对照基线 | —— |
 | [`refactor/package-by-feature`](../../tree/refactor/package-by-feature) | 按功能分包 | 每个功能模块自带完整分层 | **代码找不到** |
+| [`refactor/modular-monolith`](../../tree/refactor/modular-monolith) | 模块化单体 + 强制边界 | api/internal 分离，越界即构建失败 | **边界靠约定，没人守得住** |
 | [`refactor/ddd-layered`](../../tree/refactor/ddd-layered) | DDD 四层 + 聚合根 | 领域模型承载业务规则，依赖倒置 | **业务逻辑被技术污染** |
 | [`refactor/hexagonal`](../../tree/refactor/hexagonal) | 六边形 / 端口-适配器 | 核心零框架依赖，外围全部可替换 | **业务逻辑无法脱离框架运行** |
 
@@ -27,6 +28,10 @@
 2. refactor/package-by-feature
    └─ 只动目录结构，零业务改动
    └─ 体会「按什么切」这件事，以及它的隐性成本（配置分散）
+        ↓
+2.5 refactor/modular-monolith
+   └─ 在按功能分包之上，补上「边界怎么守」
+   └─ 体会：目录不是边界，能被测试强制的才是边界
         ↓
 3. refactor/ddd-layered
    └─ 引入聚合根、仓储、端口
@@ -142,16 +147,17 @@ SeckillService svc = new SeckillService(
 
 ## 量化对比
 
-| 指标 | master | package-by-feature | ddd-layered | hexagonal |
-|---|---|---|---|---|
-| Java 文件数 | 73 | 73 | 99 | 111 |
-| 含 .java 的目录数 | 11 | 45 | 29 | 19 |
-| 引入 Lombok 的文件数 | 46 | 46 | 34 | 23 |
-| 跳转层数（一次查询） | 2 | 2 | 4 | 5 |
-| 领域层是否有框架注解 | 是 | 是 | 否 | 否 |
-| 能否脱离 DB/Redis 测试核心 | 否 | 否 | 部分 | **完全能** |
-| Spring Bean 数 | ~55 | ~55 | 50 | 57 |
-| 新增功能需改的扫描配置 | 1 处 | 3 处 | 2 处 | 2 处 |
+| 指标 | master | package-by-feature | modular-monolith | ddd-layered | hexagonal |
+|---|---|---|---|---|---|
+| Java 文件数 | 73 | 73 | 85 | 99 | 111 |
+| 含 .java 的目录数 | 11 | 45 | 41 | 29 | 19 |
+| 引入 Lombok 的文件数 | 46 | 46 | 46 | 34 | 23 |
+| 跳转层数（一次查询） | 2 | 2 | 2 | 4 | 5 |
+| 领域层是否有框架注解 | 是 | 是 | 是 | 否 | 否 |
+| 能否脱离 DB/Redis 测试核心 | 否 | 否 | 否 | 部分 | **完全能** |
+| 边界是否被自动强制 | 否 | 否 | **是（ArchUnit）** | 否 | 否 |
+| Spring Bean 数 | ~55 | ~55 | 36 | 50 | 57 |
+| 新增功能需改的扫描配置 | 1 处 | 3 处 | 3 处 | 2 处 | 2 处 |
 
 > 以上为实际统计值（`find` + `grep` 实测），非估算。
 > 注意 `package-by-feature` 的目录数最多（45）——这是"每个功能模块都带自己的分层目录"的必然结果。
