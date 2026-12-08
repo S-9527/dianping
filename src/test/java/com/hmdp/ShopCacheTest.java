@@ -1,7 +1,7 @@
 package com.hmdp;
 
-import com.hmdp.shop.entity.Shop;
-import com.hmdp.shop.service.IShopService;
+import com.hmdp.shop.api.entity.Shop;
+import com.hmdp.shop.api.service.IShopService;
 import com.hmdp.common.redis.CacheClient;
 import com.hmdp.common.constant.RedisConstants;
 import org.junit.jupiter.api.Test;

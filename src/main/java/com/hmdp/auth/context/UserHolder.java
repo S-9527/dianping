@@ -1,7 +1,7 @@
 package com.hmdp.auth.context;
 
-import com.hmdp.user.dto.UserDTO;
-import com.hmdp.user.entity.User;
+import com.hmdp.user.api.dto.UserDTO;
+import com.hmdp.user.api.entity.User;
 
 public class UserHolder {
     private static final ThreadLocal<UserDTO> tl = new ThreadLocal<>();

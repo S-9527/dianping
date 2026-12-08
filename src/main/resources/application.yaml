@@ -32,14 +32,14 @@
     jackson:
       default-property-inclusion: non_null # JSON处理时忽略非空字段
   mybatis-plus:
-    # 按功能分包后，实体分散在各功能模块的 entity 包下，需全部列出
+    # 模块化单体：实体作为模块公开 API 的一部分，位于各模块的 api.entity 包
     type-aliases-package: >-
-      com.hmdp.user.entity,
-      com.hmdp.shop.entity,
-      com.hmdp.blog.entity,
-      com.hmdp.follow.entity,
-      com.hmdp.voucher.entity,
-      com.hmdp.seckill.entity
+      com.hmdp.user.api.entity,
+      com.hmdp.shop.api.entity,
+      com.hmdp.blog.api.entity,
+      com.hmdp.follow.api.entity,
+      com.hmdp.voucher.api.entity,
+      com.hmdp.seckill.api.entity
   logging:
     level:
       com.hmdp: debug

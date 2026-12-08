@@ -9,12 +9,12 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 @EnableAspectJAutoProxy(exposeProxy = true)
 @MapperScan({
-        "com.hmdp.user.mapper",
-        "com.hmdp.shop.mapper",
-        "com.hmdp.blog.mapper",
-        "com.hmdp.follow.mapper",
-        "com.hmdp.voucher.mapper",
-        "com.hmdp.seckill.mapper"
+        "com.hmdp.user.internal.mapper",
+        "com.hmdp.shop.internal.mapper",
+        "com.hmdp.blog.internal.mapper",
+        "com.hmdp.follow.internal.mapper",
+        "com.hmdp.voucher.internal.mapper",
+        "com.hmdp.seckill.internal.mapper"
 })
 @EnableRabbit
 @SpringBootApplication

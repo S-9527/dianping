@@ -1,7 +1,7 @@
 package com.hmdp;
 
-import com.hmdp.shop.entity.Shop;
-import com.hmdp.shop.service.impl.ShopServiceImpl;
+import com.hmdp.shop.api.entity.Shop;
+import com.hmdp.shop.internal.service.impl.ShopServiceImpl;
 import com.hmdp.common.redis.CacheClient;
 import com.hmdp.common.constant.RedisConstants;
 import com.hmdp.common.redis.RedisIdWorker;

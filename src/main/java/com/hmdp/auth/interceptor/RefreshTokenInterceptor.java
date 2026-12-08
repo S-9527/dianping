@@ -2,8 +2,8 @@ package com.hmdp.auth.interceptor;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
-import com.hmdp.user.dto.UserDTO;
-import com.hmdp.user.entity.User;
+import com.hmdp.user.api.dto.UserDTO;
+import com.hmdp.user.api.entity.User;
 import com.hmdp.common.constant.RedisConstants;
 import com.hmdp.auth.context.UserHolder;
 import org.springframework.beans.factory.annotation.Autowired;
