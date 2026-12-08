@@ -32,7 +32,8 @@
     jackson:
       default-property-inclusion: non_null # JSON处理时忽略非空字段
   mybatis-plus:
-    type-aliases-package: com.hmdp.entity # 别名扫描包
+    # DDD 分层后 PO 统一在 infrastructure.persistence.po 下
+    type-aliases-package: com.hmdp.infrastructure.persistence.po
   logging:
     level:
       com.hmdp: debug
