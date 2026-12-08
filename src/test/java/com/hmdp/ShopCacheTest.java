@@ -1,9 +1,9 @@
 package com.hmdp;
 
-import com.hmdp.entity.Shop;
-import com.hmdp.service.IShopService;
-import com.hmdp.utils.CacheClient;
-import com.hmdp.utils.RedisConstants;
+import com.hmdp.shop.entity.Shop;
+import com.hmdp.shop.service.IShopService;
+import com.hmdp.common.redis.CacheClient;
+import com.hmdp.common.constant.RedisConstants;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

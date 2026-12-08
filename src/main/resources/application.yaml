@@ -32,7 +32,14 @@
     jackson:
       default-property-inclusion: non_null # JSON处理时忽略非空字段
   mybatis-plus:
-    type-aliases-package: com.hmdp.entity # 别名扫描包
+    # 按功能分包后，实体分散在各功能模块的 entity 包下，需全部列出
+    type-aliases-package: >-
+      com.hmdp.user.entity,
+      com.hmdp.shop.entity,
+      com.hmdp.blog.entity,
+      com.hmdp.follow.entity,
+      com.hmdp.voucher.entity,
+      com.hmdp.seckill.entity
   logging:
     level:
       com.hmdp: debug
