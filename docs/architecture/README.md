@@ -150,8 +150,8 @@ SeckillService svc = new SeckillService(
 | 指标 | master | package-by-feature | modular-monolith | ddd-layered | hexagonal |
 |---|---|---|---|---|---|
 | Java 文件数 | 73 | 73 | 85 | 99 | 111 |
-| 含 .java 的目录数 | 11 | 45 | 41 | 29 | 19 |
-| 引入 Lombok 的文件数 | 46 | 46 | 46 | 34 | 23 |
+| 含 .java 的目录数 | 11 | 45 | 57 | 29 | 19 |
+| 引入 Lombok 的文件数 | 22 | 22 | 22 | 32 | 20 |
 | 跳转层数（一次查询） | 2 | 2 | 2 | 4 | 5 |
 | 领域层是否有框架注解 | 是 | 是 | 是 | 否 | 否 |
 | 能否脱离 DB/Redis 测试核心 | 否 | 否 | 否 | 部分 | **完全能** |
@@ -167,6 +167,7 @@ SeckillService svc = new SeckillService(
 ## 三个架构的「一句话代价」
 
 - **package-by-feature**：包不是模块，编译器不拦跨模块依赖，循环依赖照样编译通过。
+- **modular-monolith**：api 一旦膨胀就退化成"两个大包"；且约束依赖测试存在，删掉测试就失效。
 - **ddd-layered**：如果领域对象还是贫血的，这套分层只是增加了跳转层数。
 - **hexagonal**：最容易过度抽象——给所有东西抽端口，最后得到一个全是接口的代码库。
 
@@ -204,3 +205,6 @@ mvn clean compile -DskipTests
 - [`package-by-feature.md`](./package-by-feature.md) — 按功能分包
 - [`ddd-layered.md`](./ddd-layered.md) — DDD 四层 + 聚合根
 - [`hexagonal.md`](./hexagonal.md) — 六边形 / 端口-适配器
+
+> `modular-monolith` 分支的详细文档在该分支的
+> [`docs/architecture/modular-monolith.md`](../../blob/refactor/modular-monolith/docs/architecture/modular-monolith.md)
